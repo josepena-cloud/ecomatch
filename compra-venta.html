@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoMatch — Marketplace Compra y Venta (COP)</title>
+<title>EcoMatch — Modo Conductor y Logística Sanitaria (COP)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
+<!-- SDKs de Firebase Firestore -->
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
 <style>
-:root{--green:#16a36a;--dark:#10231c;--cream:#f4f8f4;--mint:#dff6e9;--white:#fff;--muted:#64746d;--line:#dce8e1;--orange:#f39a48;--blue:#2563eb}
+:root{--green:#16a36a;--dark:#10231c;--cream:#f4f8f4;--mint:#dff6e9;--white:#fff;--muted:#64746d;--line:#dce8e1;--orange:#f39a48;--blue:#2563eb;--red:#dc2626}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:"DM Sans",sans-serif;color:var(--dark);background:#f9fbf9;line-height:1.5}
 h1,h2,h3,.logo{font-family:"Space Grotesk",sans-serif}
@@ -24,44 +25,35 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdro
 .logo-mark{width:35px;height:35px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
 nav{display:flex;gap:20px;align-items:center;font-size:14px;font-weight:600}
 nav a:hover{color:var(--green)}
-.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
 .btn-primary{background:var(--green);color:white}.btn-primary:hover{background:#128c5b}
-.btn-outline{background:transparent;border:2px solid var(--green);color:var(--green)}.btn-outline:hover{background:var(--mint)}
+.btn-maps{background:var(--blue);color:white}.btn-maps:hover{background:#1d4ed8}
+.btn-danger{background:#fef2f2;color:var(--red);border:1px solid #fecaca}.btn-danger:hover{background:#fee2e2}
 
-.hero-market{background:linear-gradient(135deg,#10231c,#16a36a);color:#fff;padding:45px 0;border-radius:0 0 24px 24px}
-.hero-market h1{font-size:clamp(26px,3.5vw,40px);margin-bottom:8px}
-.hero-market p{color:#dff6e9;font-size:15px;max-width:720px}
+.hero-fletes{background:linear-gradient(135deg,#10231c,#16a36a);color:#fff;padding:45px 0;border-radius:0 0 24px 24px}
+.hero-fletes h1{font-size:clamp(26px,3.5vw,40px);margin-bottom:8px}
+.hero-fletes p{color:#dff6e9;font-size:15px;max-width:720px}
 
 .pilot-banner{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:12px 18px;border-radius:14px;margin-top:20px;font-size:13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
-.market-controls{display:flex;gap:15px;margin:25px 0 20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.search-box{flex:1;min-width:280px;display:flex;gap:10px;flex-wrap:wrap}
-.filter-select select, .form-control{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--line);font-family:inherit;font-weight:500;font-size:14px;outline:none;background:#fff}
-.filter-select select:focus, .form-control:focus{border-color:var(--green)}
-
-.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;margin-bottom:60px}
-.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
-.card:hover{transform:translateY(-3px)}
-.card-header-tags{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
-.card-tag{padding:4px 10px;background:var(--mint);color:#087047;border-radius:999px;font-size:12px;font-weight:700}
-.condition-tag{padding:4px 10px;background:#eff6ff;color:#1d4ed8;border-radius:999px;font-size:11px;font-weight:700}
-.card-title{font-size:20px;margin-bottom:8px;color:var(--dark)}
-.card-info{font-size:13.5px;color:var(--muted);margin-bottom:14px}
-.card-info div{margin-bottom:5px;display:flex;align-items:center;gap:6px}
-.seller-badge{background:var(--cream);padding:8px 12px;border-radius:10px;font-size:12.5px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line)}
-.sanitary-note{background:#f0fdf4;border-left:3px solid var(--green);padding:8px 12px;font-size:12px;color:#166534;margin-bottom:15px;border-radius:0 8px 8px 0}
-.card-price{font-size:22px;font-weight:700;color:var(--green);margin-bottom:14px}
-.card-price span{font-size:13px;color:var(--muted);font-weight:400}
-.card-actions{display:flex;flex-direction:column;gap:8px}
+.fletes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;margin:30px 0 60px}
+.card-flete{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
+.card-flete:hover{transform:translateY(-3px)}
+.status-badge{display:inline-block;padding:4px 12px;background:var(--orange);color:#fff;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:12px}
+.status-badge.taken{background:var(--blue)}
+.status-badge.done{background:var(--green)}
+.status-badge.issue{background:var(--red)}
+.flete-title{font-size:19px;font-weight:700;margin-bottom:10px;color:var(--dark)}
+.flete-detail{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.handling-box{background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;font-size:12.5px;color:#92400e;margin:12px 0}
+.issue-box{background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:10px;font-size:12.5px;color:var(--red);margin:10px 0;font-weight:600}
+.flete-pay{font-size:19px;font-weight:700;color:var(--green);margin-top:8px}
+.flete-pay span{font-size:12.5px;color:var(--muted);font-weight:400}
 
 .modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal.show{display:flex}
-.modal-content{background:#fff;padding:28px;border-radius:20px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:var(--dark)}
-.fee-breakdown{background:#f8fafc;border:1px solid #e2e8f0;padding:14px;border-radius:12px;margin:14px 0;font-size:13.5px}
-.fee-row{display:flex;justify-content:space-between;margin-bottom:6px}
-.fee-total{border-top:1px solid #cbd5e1;padding-top:8px;margin-top:8px;font-weight:700;font-size:16px;color:var(--green);display:flex;justify-content:space-between}
+.modal-content{background:#fff;padding:28px;border-radius:20px;max-width:460px;width:100%}
+.form-control{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-family:inherit;margin-top:6px;margin-bottom:15px}
 
 footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
 @media(max-width:850px){nav a:not(.btn){display:none}}
@@ -74,202 +66,50 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
   <a class="logo" href="index.html"><div class="logo-mark">E</div>Eco<span>Match</span></a>
   <nav>
     <a href="index.html">Escáner IA</a>
-    <a href="fletes.html">Modo Conductor 🚚</a>
-    <a href="compra-venta.html" style="color:var(--green)">Compra/Venta</a>
+    <a href="fletes.html" style="color:var(--green)">Modo Conductor 🚚</a>
+    <a href="compra-venta.html">Compra/Venta</a>
     <a href="recetas.html">Emprendimientos</a>
     <a class="btn btn-primary" href="index.html#escaner">Escanear Residuo</a>
   </nav>
 </div>
 </header>
 
-<section class="hero-market">
+<section class="hero-fletes">
   <div class="container">
-    <h1>🤝 Marketplace Certificado de Biomasa (COP)</h1>
-    <p>Búsqueda gratuita para aprovechadores. Transacciones verificadas con control sanitario, empaque adecuado y trazabilidad de origen.</p>
+    <h1>🚚 Logística y Transporte de Biomasa (COP)</h1>
+    <p>Órdenes de carga generadas desde el Marketplace con protocolo sanitario, control térmico, trazabilidad de entrega y reporte de incidencias.</p>
   </div>
 </section>
 
 <main class="container">
   <div class="pilot-banner">
-    <div>📍 <b>Zona Piloto Activa (Eje Cafetero & Centro):</b> Todos los lotes exigen separación en la fuente, empaque limpio y verificación sanitaria antes del despacho.</div>
-    <span style="font-weight:700">Tarifa de respaldo EcoMatch: 4.5%</span>
+    <div>🛡️ <b>Protocolo Obligatorio de Transporte:</b> Todo vehículo debe estar limpio, libre de químicos y proteger la biomasa del sol directo durante el trayecto.</div>
+    <span style="font-weight:700">Liquidación en Pesos (COP)</span>
   </div>
 
-  <div class="market-controls">
-    <div class="search-box">
-      <div class="filter-select" style="flex:1">
-        <select id="fruit-filter" onchange="filterOffers()">
-          <option value="todos">Todas las Frutas / Biomasas</option>
-          <option value="Cítricos / Naranja">Cítricos / Naranja</option>
-          <option value="Piña">Piña</option>
-          <option value="Aguacate Hass">Aguacate Hass</option>
-          <option value="Guayaba">Guayaba</option>
-          <option value="Mango">Mango</option>
-          <option value="Manzana">Manzana</option>
-          <option value="Banano / Plátano">Banano / Plátano</option>
-          <option value="Café (Cáscara/Cisco)">Café (Cáscara/Cisco)</option>
-        </select>
-      </div>
-
-      <div class="filter-select" style="flex:1">
-        <select id="city-filter" onchange="filterOffers()">
-          <option value="todos">Todas las Ciudades (Zona Piloto)</option>
-          <option value="Armenia, Quindío">Armenia, Quindío</option>
-          <option value="Pereira, Risaralda">Pereira, Risaralda</option>
-          <option value="Manizales, Caldas">Manizales, Caldas</option>
-          <option value="Bogotá, D.C.">Bogotá, D.C.</option>
-          <option value="Medellín, Antioquia">Medellín, Antioquia</option>
-          <option value="Cali, Valle del Cauca">Cali, Valle del Cauca</option>
-          <option value="Ibagué, Tolima">Ibagué, Tolima</option>
-        </select>
-      </div>
-    </div>
-    <button class="btn btn-primary" onclick="openModal()">➕ Publicar Mi Lote</button>
-  </div>
-
-  <div class="market-grid" id="market-grid">
-    <p id="loading-msg" style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Cargando lotes certificados en tiempo real...</p>
+  <h2 style="margin-top:25px;color:var(--dark)">Órdenes de Transporte en Tiempo Real</h2>
+  <div class="fletes-grid" id="fletes-grid">
+    <p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Cargando solicitudes de fletes...</p>
   </div>
 </main>
 
-<!-- Modal 1: Publicar Lote con Requisitos Sanitarios -->
-<div class="modal" id="publish-modal">
+<!-- Modal Reporte de Incidencias -->
+<div class="modal" id="incident-modal">
   <div class="modal-content">
-    <h3 style="margin-bottom:6px;color:var(--dark)">➕ Publicar Lote de Biomasa</h3>
-    <p style="font-size:12.5px;color:var(--muted);margin-bottom:15px;">Completa la ficha técnica y sanitaria para garantizar la calidad al comprador.</p>
-    
-    <form onsubmit="saveOfferToDatabase(event)">
-      <div class="form-group">
-        <label>Tipo de Fruta / Biomasa</label>
-        <select id="form-fruit" class="form-control" required>
-          <option value="" disabled selected>-- Selecciona una opción --</option>
-          <option value="Cítricos / Naranja">Cítricos / Naranja</option>
-          <option value="Piña">Piña</option>
-          <option value="Aguacate Hass">Aguacate Hass</option>
-          <option value="Guayaba">Guayaba</option>
-          <option value="Mango">Mango</option>
-          <option value="Manzana">Manzana</option>
-          <option value="Banano / Plátano">Banano / Plátano</option>
-          <option value="Café (Cáscara/Cisco)">Café (Cáscara/Cisco)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>Estado y Condición del Residuo (Obligatorio)</label>
-        <select id="form-condition" class="form-control" required>
-          <option value="" disabled selected>-- Selecciona el estado actual --</option>
-          <option value="Fresco del día (Separado en fuente)">🟢 Fresco del día (Separado en fuente, < 12h)</option>
-          <option value="Refrigerado / Bajo sombra">❄️ Refrigerado / Almacenado bajo sombra</option>
-          <option value="Pre-secado / Deshidratado">☀️ Pre-secado / Deshidratado (Ideal trayecto largo)</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>Tipo de Recipiente / Empaque Limpio</label>
-        <select id="form-packaging" class="form-control" required>
-          <option value="" disabled selected>-- ¿Cómo se entrega empacado? --</option>
-          <option value="Canastillas plásticas lavadas">Canastillas plásticas lavadas y desinfectadas</option>
-          <option value="Bultos de fibra limpios y sellados">Bultos de fibra limpios y sellados</option>
-          <option value="Contenedores herméticos grado alimenticio">Contenedores herméticos grado alimenticio</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>Ciudad de Origen (Vendedor)</label>
-        <select id="form-location" class="form-control" required>
-          <option value="" disabled selected>-- Selecciona la ciudad --</option>
-          <option value="Armenia, Quindío">Armenia, Quindío</option>
-          <option value="Pereira, Risaralda">Pereira, Risaralda</option>
-          <option value="Manizales, Caldas">Manizales, Caldas</option>
-          <option value="Bogotá, D.C.">Bogotá, D.C.</option>
-          <option value="Medellín, Antioquia">Medellín, Antioquia</option>
-          <option value="Cali, Valle del Cauca">Cali, Valle del Cauca</option>
-          <option value="Ibagué, Tolima">Ibagué, Tolima</option>
-        </select>
-      </div>
-
-      <div class="form-group">
-        <label>Volumen Disponible (kg)</label>
-        <input type="number" min="1" step="1" id="form-volume" class="form-control" placeholder="Ej: 150" required>
-      </div>
-
-      <div class="form-group">
-        <label>Precio Solicitado por kg (Pesos Colombianos - COP)</label>
-        <input type="number" min="50" step="50" id="form-price" class="form-control" placeholder="Ej: 1200" required>
-      </div>
-
-      <div style="background:#fff7ed;padding:10px;border-radius:10px;font-size:12px;color:#9a3412;margin-bottom:15px;">
-        ⚠️ <b>Compromiso Sanitario:</b> Declaro que el residuo está libre de basuras comunes, plásticos o agentes contaminantes.
-      </div>
-
+    <h3 style="color:var(--red);margin-bottom:8px;">⚠️ Reportar Incidencia en el Flete</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Esta novedad quedará registrada en la trazabilidad del envío para proteger al comprador y al transportador.</p>
+    <form onsubmit="submitIncident(event)">
+      <input type="hidden" id="incident-doc-id">
+      <label style="font-size:13px;font-weight:700;">Motivo de la novedad:</label>
+      <select id="incident-reason" class="form-control" required>
+        <option value="Residuo contaminado o mal empacado en origen">Residuo contaminado o mal empacado en origen</option>
+        <option value="Retraso en punto de recogida / entrega">Retraso en punto de recogida / entrega</option>
+        <option value="Fermentación o afectación por temperatura">Fermentación o afectación por temperatura</option>
+        <option value="Diferencia en el peso acordado (kg)">Diferencia en el peso acordado (kg)</option>
+      </select>
       <div style="display:flex;gap:10px;">
-        <button type="button" class="btn btn-outline" style="flex:1" onclick="closeModal()">Cancelar</button>
-        <button type="submit" id="btn-submit" class="btn btn-primary" style="flex:1">Publicar Lote</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Modal 2: Contraoferta -->
-<div class="modal" id="deal-modal">
-  <div class="modal-content">
-    <h3 style="margin-bottom:10px;color:var(--dark)">💼 Enviar Contraoferta</h3>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:15px;" id="deal-subtitle"></p>
-    
-    <form onsubmit="submitInternalDeal(event)">
-      <input type="hidden" id="deal-doc-id">
-      <div class="form-group">
-        <label>Cantidad Requerida (kg)</label>
-        <input type="number" min="1" step="1" id="deal-volume" class="form-control" placeholder="Ej: 100" required>
-      </div>
-      <div class="form-group">
-        <label>Tu Contraoferta por kg (COP)</label>
-        <input type="number" min="50" step="50" id="deal-price" class="form-control" placeholder="Ej: 1000" required>
-      </div>
-      <div style="display:flex;gap:10px;margin-top:20px">
-        <button type="button" class="btn btn-outline" style="flex:1" onclick="closeDealModal()">Cancelar</button>
-        <button type="submit" id="btn-deal-submit" class="btn btn-primary" style="flex:1">Enviar Contraoferta</button>
-      </div>
-    </form>
-  </div>
-</div>
-
-<!-- Modal 3: Compra Directa con Desglose de Comisión (4.5%) y Alerta de Transporte -->
-<div class="modal" id="buy-modal">
-  <div class="modal-content">
-    <h3 style="margin-bottom:10px;color:var(--dark)">⚡ Confirmar Compra y Logística</h3>
-    <div id="buy-summary"></div>
-    
-    <form onsubmit="confirmDirectPurchase(event)">
-      <input type="hidden" id="buy-doc-id">
-      <input type="hidden" id="buy-volume-val">
-      <input type="hidden" id="buy-price-val">
-      <input type="hidden" id="buy-fruit-val">
-      <input type="hidden" id="buy-location-val">
-      <input type="hidden" id="buy-condition-val">
-      <input type="hidden" id="buy-packaging-val">
-
-      <div class="form-group">
-        <label>Ciudad de Destino (Entrega)</label>
-        <select id="buy-destination-city" class="form-control" onchange="checkRouteAlert()" required>
-          <option value="" disabled selected>-- ¿A dónde enviamos la biomasa? --</option>
-          <option value="Armenia, Quindío">Armenia, Quindío</option>
-          <option value="Pereira, Risaralda">Pereira, Risaralda</option>
-          <option value="Manizales, Caldas">Manizales, Caldas</option>
-          <option value="Bogotá, D.C.">Bogotá, D.C.</option>
-          <option value="Medellín, Antioquia">Medellín, Antioquia</option>
-          <option value="Cali, Valle del Cauca">Cali, Valle del Cauca</option>
-          <option value="Ibagué, Tolima">Ibagué, Tolima</option>
-        </select>
-      </div>
-
-      <div id="long-distance-alert" style="display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:10px;border-radius:10px;font-size:12px;margin-bottom:14px;">
-        🚚 <b>Alerta de Trayecto Intermunicipal:</b> Al ser envío entre ciudades diferentes, el transportador deberá proteger la carga del calor y cumplir tiempos máximos de tránsito para evitar fermentación.
-      </div>
-
-      <div style="display:flex;gap:10px;margin-top:15px">
-        <button type="button" class="btn btn-outline" style="flex:1" onclick="closeBuyModal()">Cancelar</button>
-        <button type="submit" id="btn-buy-submit" class="btn btn-primary" style="flex:1">Confirmar y Generar Flete</button>
+        <button type="button" class="btn" style="flex:1;background:#f1f5f9" onclick="closeIncidentModal()">Cancelar</button>
+        <button type="submit" class="btn btn-danger" style="flex:1">Registrar Reporte</button>
       </div>
     </form>
   </div>
@@ -277,7 +117,7 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
 
 <footer>
 <div class="container">
-  <small>© 2026 EcoMatch Colombia. Plataforma de Economía Circular y Trazabilidad Orgánica.</small>
+  <small>© 2026 EcoMatch Colombia. Trazabilidad Logística de Residuos Orgánicos.</small>
 </div>
 </footer>
 
@@ -294,61 +134,69 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-
 const formatCOP = (val) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(val);
 
-db.collection("ofertas").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
-  const grid = document.getElementById('market-grid');
+db.collection("fletes").orderBy("fechaCreacion", "desc").onSnapshot((snapshot) => {
+  const grid = document.getElementById('fletes-grid');
   grid.innerHTML = "";
 
   if (snapshot.empty) {
-    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;">No hay lotes disponibles en este momento.</p>';
+    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;">No hay fletes pendientes en este momento.</p>';
     return;
   }
 
   snapshot.forEach((doc) => {
     const data = doc.data();
-    const docId = doc.id;
-    const condicion = data.condition || "Fresco del día (Separado en fuente)";
-    const empaque = data.packaging || "Canastillas plásticas limpias";
-    const fechaPub = data.createdAt ? new Date(data.createdAt.toDate()).toLocaleDateString('es-CO', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : "Hoy";
+    const estado = data.estado || "PENDIENTE";
+    let badgeClass = "";
+    if (estado === "EN TRÁNSITO") badgeClass = "taken";
+    if (estado === "ENTREGADO") badgeClass = "done";
+    if (estado.includes("INCIDENCIA")) badgeClass = "issue";
+
+    const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(data.origen)}&destination=${encodeURIComponent(data.destino)}`;
+    const pagoCOP = data.valorFleteSugeridoCOP || Math.max(25000, Number(data.pesoKg) * 180);
+    const esIntermunicipal = data.origen !== data.destino;
 
     const cardHTML = `
-      <div class="card" data-fruit="${data.fruit}" data-city="${data.location}">
+      <div class="card-flete">
         <div>
-          <div class="card-header-tags">
-            <span class="card-tag">✓ Lote Verificado</span>
-            <span class="condition-tag">${condicion.split('(')[0]}</span>
-          </div>
-          <h3 class="card-title">Lote de ${data.fruit}</h3>
+          <span class="status-badge ${badgeClass}">🚚 ${estado}</span>
+          <h3 class="flete-title">${data.carga}</h3>
+          <div class="flete-detail">📍 <b>Recogida:</b> ${data.origen}</div>
+          <div class="flete-detail">🏁 <b>Entrega:</b> ${data.destino}</div>
+          <div class="flete-detail">⚖️ <b>Peso:</b> ${Number(data.pesoKg).toLocaleString('es-CO')} kg</div>
+          <div class="flete-detail">🧺 <b>Empaque:</b> ${data.empaque || 'Canastillas plásticas limpias'}</div>
           
-          <div class="seller-badge">
-            <span>🏢 <b>${data.sellerId || 'Frutería Aliada'}</b></span>
-            <span style="color:#d97706;font-weight:700">⭐ 4.9 (12 entregas)</span>
+          <div class="handling-box">
+            🛡️ <b>Condición y Manipulación:</b><br>
+            • Estado: ${data.condicionSanitaria || 'Fresco del día'}<br>
+            • ${esIntermunicipal ? '<b>Trayecto largo:</b> Proteger del sol y controlar tiempo de viaje.' : '<b>Trayecto local:</b> Mantener bajo sombra y ventilado.'}
           </div>
 
-          <div class="card-info">
-            <div>📍 <b>Origen:</b> ${data.location}</div>
-            <div>📦 <b>Cantidad:</b> ${Number(data.volume).toLocaleString('es-CO')} kg</div>
-            <div>🧺 <b>Empaque:</b> ${empaque}</div>
-            <div>🕒 <b>Publicado:</b> ${fechaPub}</div>
-          </div>
+          ${data.novedad ? `<div class="issue-box">⚠️ Novedad reportada: ${data.novedad}</div>` : ''}
 
-          <div class="sanitary-note">
-            🛡️ <b>Conservación:</b> Mantener bajo sombra y procesar antes de 24h si es fresco.
-          </div>
+          <div class="flete-pay">${formatCOP(pagoCOP)} <span>COP tarifa flete</span></div>
         </div>
-
-        <div>
-          <div class="card-price">${formatCOP(data.price)} <span>COP / kg</span></div>
-          <div class="card-actions">
-            <button class="btn btn-primary" style="width:100%" onclick="openBuyModal('${docId}', '${data.fruit}', ${data.volume}, ${data.price}, '${data.location}', '${condicion}', '${empaque}')">
-              ⚡ Comprar Ahora (Ver desglose)
+        
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+          ${estado === "PENDIENTE" ? `
+            <button class="btn btn-primary" onclick="actualizarEstado('${doc.id}', 'EN TRÁNSITO')">
+              ✅ Aceptar Viaje y Verificar Carga
             </button>
-            <button class="btn btn-outline" style="width:100%" onclick="openDealModal('${docId}', '${data.fruit}', ${data.price})">
-              💼 Enviar Contraoferta
+          ` : ''}
+          ${estado === "EN TRÁNSITO" ? `
+            <button class="btn btn-primary" onclick="actualizarEstado('${doc.id}', 'ENTREGADO')">
+              📦 Confirmar Entrega Exitosa
             </button>
-          </div>
+          ` : ''}
+          <a href="${mapsUrl}" target="_blank" class="btn btn-maps">
+            🗺️ Trazar Ruta en Google Maps
+          </a>
+          ${estado !== "ENTREGADO" ? `
+            <button class="btn btn-danger" onclick="openIncidentModal('${doc.id}')">
+              ⚠️ Reportar Incidencia
+            </button>
+          ` : ''}
         </div>
       </div>
     `;
@@ -356,181 +204,37 @@ db.collection("ofertas").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
   });
 });
 
-async function saveOfferToDatabase(e) {
-  e.preventDefault();
-  const btn = document.getElementById('btn-submit');
-  btn.disabled = true;
-  btn.innerText = "Publicando...";
-
-  const selectedFruit = document.getElementById('form-fruit').value;
-
-  const newOffer = {
-    title: `Lote de ${selectedFruit}`,
-    fruit: selectedFruit,
-    condition: document.getElementById('form-condition').value,
-    packaging: document.getElementById('form-packaging').value,
-    location: document.getElementById('form-location').value,
-    volume: parseFloat(document.getElementById('form-volume').value),
-    price: parseFloat(document.getElementById('form-price').value),
-    sellerId: "Productor-" + Math.floor(100 + Math.random() * 900),
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  };
-
+async function actualizarEstado(docId, nuevoEstado) {
   try {
-    await db.collection("ofertas").add(newOffer);
-    closeModal();
-    e.target.reset();
-    alert('¡Lote publicado con ficha sanitaria en EcoMatch!');
+    await db.collection("fletes").doc(docId).update({ estado: nuevoEstado });
+    alert(`Estado del flete actualizado a: ${nuevoEstado}`);
   } catch (err) {
-    alert('Error al guardar: ' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "Publicar Lote";
+    alert("Error: " + err.message);
   }
 }
 
-async function submitInternalDeal(e) {
-  e.preventDefault();
-  const btn = document.getElementById('btn-deal-submit');
-  btn.disabled = true;
-
-  const dealData = {
-    loteId: document.getElementById('deal-doc-id').value,
-    type: "CONTRAOFERTA",
-    buyerVolume: parseFloat(document.getElementById('deal-volume').value),
-    offeredPriceCOP: parseFloat(document.getElementById('deal-price').value),
-    status: "PENDIENTE",
-    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-  };
-
-  try {
-    await db.collection("transacciones").add(dealData);
-    closeDealModal();
-    e.target.reset();
-    alert('¡Contraoferta en COP enviada al productor!');
-  } catch (err) {
-    alert('Error: ' + err.message);
-  } finally {
-    btn.disabled = false;
-  }
+function openIncidentModal(docId) {
+  document.getElementById('incident-doc-id').value = docId;
+  document.getElementById('incident-modal').classList.add('show');
 }
+function closeIncidentModal() { document.getElementById('incident-modal').classList.remove('show'); }
 
-async function confirmDirectPurchase(e) {
+async function submitIncident(e) {
   e.preventDefault();
-  const btn = document.getElementById('btn-buy-submit');
-  btn.disabled = true;
-  btn.innerText = "Generando orden...";
-
-  const volume = parseFloat(document.getElementById('buy-volume-val').value);
-  const price = parseFloat(document.getElementById('buy-price-val').value);
-  const fruit = document.getElementById('buy-fruit-val').value;
-  const origenCity = document.getElementById('buy-location-val').value;
-  const destinoCity = document.getElementById('buy-destination-city').value;
-  const condition = document.getElementById('buy-condition-val').value;
-  const packaging = document.getElementById('buy-packaging-val').value;
-
-  const subtotal = volume * price;
-  const fee = Math.round(subtotal * 0.045); // Comisión 4.5%
-
-  const fleteData = {
-    origen: origenCity,
-    destino: destinoCity,
-    carga: `Residuo de ${fruit}`,
-    pesoKg: volume,
-    condicionSanitaria: condition,
-    empaque: packaging,
-    valorFleteSugeridoCOP: Math.max(25000, volume * 180),
-    estado: "PENDIENTE",
-    fechaCreacion: firebase.firestore.FieldValue.serverTimestamp()
-  };
-
+  const docId = document.getElementById('incident-doc-id').value;
+  const reason = document.getElementById('incident-reason').value;
   try {
-    await db.collection("transacciones").add({
-      loteId: document.getElementById('buy-doc-id').value,
-      type: "COMPRA_DIRECTA",
-      subtotalCOP: subtotal,
-      comisionEcoMatchCOP: fee,
-      totalCOP: subtotal + fee,
-      status: "COMPLETADO",
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    await db.collection("fletes").doc(docId).update({
+      estado: "INCIDENCIA REPORTADA",
+      novedad: reason
     });
-    await db.collection("fletes").add(fleteData);
-
-    closeBuyModal();
-    alert(`¡Transacción exitosa por ${formatCOP(subtotal + fee)}!\nSe ha creado la orden logística en Modo Conductor con protocolo de manipulación.`);
+    closeIncidentModal();
+    alert("Incidencia registrada en la trazabilidad del viaje.");
   } catch (err) {
-    alert('Error: ' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "Confirmar y Generar Flete";
+    alert("Error: " + err.message);
   }
 }
-
-function checkRouteAlert() {
-  const origen = document.getElementById('buy-location-val').value;
-  const destino = document.getElementById('buy-destination-city').value;
-  const alertBox = document.getElementById('long-distance-alert');
-  alertBox.style.display = (destino && origen !== destino) ? 'block' : 'none';
-}
-
-function filterOffers() {
-  const selectedFruit = document.getElementById('fruit-filter').value;
-  const selectedCity = document.getElementById('city-filter').value;
-  document.querySelectorAll('.card').forEach(card => {
-    const matchF = (selectedFruit === 'todos' || card.getAttribute('data-fruit') === selectedFruit);
-    const matchC = (selectedCity === 'todos' || card.getAttribute('data-city') === selectedCity);
-    card.style.display = (matchF && matchC) ? 'flex' : 'none';
-  });
-}
-
-function openModal() { document.getElementById('publish-modal').classList.add('show'); }
-function closeModal() { document.getElementById('publish-modal').classList.remove('show'); }
-function openDealModal(docId, fruit, price) {
-  document.getElementById('deal-doc-id').value = docId;
-  document.getElementById('deal-subtitle').innerText = `Lote de ${fruit} — Precio actual: ${formatCOP(price)} / kg`;
-  document.getElementById('deal-modal').classList.add('show');
-}
-function closeDealModal() { document.getElementById('deal-modal').classList.remove('show'); }
-
-function openBuyModal(docId, fruit, volume, price, location, condition, packaging) {
-  const subtotal = volume * price;
-  const comision = Math.round(subtotal * 0.045); // 4.5% transparente
-  const total = subtotal + comision;
-
-  document.getElementById('buy-doc-id').value = docId;
-  document.getElementById('buy-volume-val').value = volume;
-  document.getElementById('buy-price-val').value = price;
-  document.getElementById('buy-fruit-val').value = fruit;
-  document.getElementById('buy-location-val').value = location;
-  document.getElementById('buy-condition-val').value = condition;
-  document.getElementById('buy-packaging-val').value = packaging;
-  
-  document.getElementById('buy-summary').innerHTML = `
-    <div style="font-size:13.5px;margin-bottom:8px;">
-      <div><b>Biomasa:</b> ${fruit} (${volume.toLocaleString('es-CO')} kg)</div>
-      <div><b>Estado y Empaque:</b> ${condition} • ${packaging}</div>
-      <div><b>Origen:</b> ${location}</div>
-    </div>
-    <div class="fee-breakdown">
-      <div class="fee-row"><span>Valor del residuo (${volume} kg × ${formatCOP(price)}):</span><span>${formatCOP(subtotal)}</span></div>
-      <div class="fee-row" style="color:#475569"><span>Tarifa de servicio y garantía EcoMatch (4.5%):</span><span>${formatCOP(comision)}</span></div>
-      <div class="fee-total"><span>Total a Pagar:</span><span>${formatCOP(total)} COP</span></div>
-    </div>
-  `;
-  document.getElementById('long-distance-alert').style.display = 'none';
-  document.getElementById('buy-modal').classList.add('show');
-}
-function closeBuyModal() { document.getElementById('buy-modal').classList.remove('show'); }
-
-window.addEventListener('DOMContentLoaded', () => {
-  const urlParams = new URLSearchParams(window.location.search);
-  const fruta = urlParams.get('fruta');
-  if (fruta && urlParams.get('auto') === 'open') {
-    openModal();
-    const selectFruit = document.getElementById('form-fruit');
-    if (selectFruit) selectFruit.value = fruta;
-  }
-});
 </script>
+
 </body>
 </html>
