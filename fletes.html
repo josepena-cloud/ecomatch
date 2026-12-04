@@ -3,17 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoMatch — Modo Conductor / Fletes</title>
+<title>EcoMatch — Modo Conductor y Logística Sanitaria (COP)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-<!-- SDKs de Firebase Firestore -->
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
 <style>
-:root{--green:#16a36a;--dark:#10231c;--cream:#f4f8f4;--mint:#dff6e9;--white:#fff;--muted:#64746d;--line:#dce8e1;--orange:#f39a48;--blue:#2563eb}
+:root{--green:#16a36a;--dark:#10231c;--cream:#f4f8f4;--mint:#dff6e9;--white:#fff;--muted:#64746d;--line:#dce8e1;--orange:#f39a48;--blue:#2563eb;--red:#dc2626}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
 body{font-family:"DM Sans",sans-serif;color:var(--dark);background:#f9fbf9;line-height:1.5}
 h1,h2,h3,.logo{font-family:"Space Grotesk",sans-serif}
@@ -25,20 +24,35 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdro
 .logo-mark{width:35px;height:35px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px;font-weight:700}
 nav{display:flex;gap:20px;align-items:center;font-size:14px;font-weight:600}
 nav a:hover{color:var(--green)}
-.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
 .btn-primary{background:var(--green);color:white}.btn-primary:hover{background:#128c5b}
 .btn-maps{background:var(--blue);color:white}.btn-maps:hover{background:#1d4ed8}
+.btn-danger{background:#fef2f2;color:var(--red);border:1px solid #fecaca}.btn-danger:hover{background:#fee2e2}
 
-.hero-fletes{background:linear-gradient(135deg,#10231c,#16a36a);color:#fff;padding:50px 0;border-radius:0 0 24px 24px}
-.hero-fletes h1{font-size:clamp(28px,3.5vw,42px);margin-bottom:10px}
-.hero-fletes p{color:#dff6e9;font-size:16px;max-width:650px}
+.hero-fletes{background:linear-gradient(135deg,#10231c,#16a36a);color:#fff;padding:45px 0;border-radius:0 0 24px 24px}
+.hero-fletes h1{font-size:clamp(26px,3.5vw,40px);margin-bottom:8px}
+.hero-fletes p{color:#dff6e9;font-size:15px;max-width:720px}
 
-.fletes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;margin:40px 0 60px}
-.card-flete{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between}
+.pilot-banner{background:#fffbeb;border:1px solid #fde68a;color:#92400e;padding:12px 18px;border-radius:14px;margin-top:20px;font-size:13px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.fletes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:24px;margin:30px 0 60px}
+.card-flete{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 4px 15px rgba(0,0,0,0.03);display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s}
+.card-flete:hover{transform:translateY(-3px)}
 .status-badge{display:inline-block;padding:4px 12px;background:var(--orange);color:#fff;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:12px}
-.status-badge.taken{background:var(--green)}
-.flete-title{font-size:18px;font-weight:700;margin-bottom:10px;color:var(--dark)}
-.flete-detail{font-size:14px;color:var(--muted);margin-bottom:8px}
+.status-badge.taken{background:var(--blue)}
+.status-badge.done{background:var(--green)}
+.status-badge.issue{background:var(--red)}
+.flete-title{font-size:19px;font-weight:700;margin-bottom:10px;color:var(--dark)}
+.flete-detail{font-size:13.5px;color:var(--muted);margin-bottom:6px}
+.handling-box{background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:12px;font-size:12.5px;color:#92400e;margin:12px 0}
+.issue-box{background:#fef2f2;border:1px solid #fecaca;padding:10px 12px;border-radius:10px;font-size:12.5px;color:var(--red);margin:10px 0;font-weight:600}
+.flete-pay{font-size:19px;font-weight:700;color:var(--green);margin-top:8px}
+.flete-pay span{font-size:12.5px;color:var(--muted);font-weight:400}
+
+.modal{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:#fff;padding:28px;border-radius:20px;max-width:460px;width:100%}
+.form-control{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font-family:inherit;margin-top:6px;margin-bottom:15px}
 
 footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
 @media(max-width:850px){nav a:not(.btn){display:none}}
@@ -61,94 +75,161 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
 
 <section class="hero-fletes">
   <div class="container">
-    <h1>🚚 Panel de Fletes y Logística Orgánica</h1>
-    <p>Acepta viajes de transporte y abre la ruta optimizada directamente en Google Maps.</p>
+    <h1>🚚 Logística y Transporte de Biomasa (COP)</h1>
+    <p>Órdenes de carga generadas desde el Marketplace con protocolo sanitario, control térmico, trazabilidad de entrega y reporte de incidencias.</p>
   </div>
 </section>
 
 <main class="container">
-  <h2 style="margin-top:30px;color:var(--dark)">Solicitudes de Carga en Tiempo Real</h2>
+  <div class="pilot-banner">
+    <div>🛡️ <b>Protocolo Obligatorio de Transporte:</b> Todo vehículo debe estar limpio, libre de químicos y proteger la biomasa del sol directo durante el trayecto.</div>
+    <span style="font-weight:700">Liquidación en Pesos (COP)</span>
+  </div>
+
+  <h2 style="margin-top:25px;color:var(--dark)">Órdenes de Transporte en Tiempo Real</h2>
   <div class="fletes-grid" id="fletes-grid">
     <p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Cargando solicitudes de fletes...</p>
   </div>
 </main>
 
+<!-- Modal Reporte de Incidencias -->
+<div class="modal" id="incident-modal">
+  <div class="modal-content">
+    <h3 style="color:var(--red);margin-bottom:8px;">⚠️ Reportar Incidencia en el Flete</h3>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">Esta novedad quedará registrada en la trazabilidad del envío para proteger al comprador y al transportador.</p>
+    <form onsubmit="submitIncident(event)">
+      <input type="hidden" id="incident-doc-id">
+      <label style="font-size:13px;font-weight:700;">Motivo de la novedad:</label>
+      <select id="incident-reason" class="form-control" required>
+        <option value="Residuo contaminado o mal empacado en origen">Residuo contaminado o mal empacado en origen</option>
+        <option value="Retraso en punto de recogida / entrega">Retraso en punto de recogida / entrega</option>
+        <option value="Fermentación o afectación por temperatura">Fermentación o afectación por temperatura</option>
+        <option value="Diferencia en el peso acordado (kg)">Diferencia en el peso acordado (kg)</option>
+      </select>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn" style="flex:1;background:#f1f5f9" onclick="closeIncidentModal()">Cancelar</button>
+        <button type="submit" class="btn btn-danger" style="flex:1">Registrar Reporte</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <footer>
 <div class="container">
-  <small>© 2026 EcoMatch. Plataforma de Revalorización Orgánica.</small>
+  <small>© 2026 EcoMatch Colombia. Trazabilidad Logística de Residuos Orgánicos.</small>
 </div>
 </footer>
 
 <script>
-// 1. Configuración de Firebase
 const firebaseConfig = {
-  apiKey: "AIzaSyBBkkkzxL50ikszUxoieH3vImoY4WXFzao",
-  authDomain: "ecomatch-b5e42.firebaseapp.com",
-  projectId: "ecomatch-b5e42",
-  storageBucket: "ecomatch-b5e42.firebasestorage.app",
-  messagingSenderId: "22398435997",
-  appId: "1:22398435997:web:f0bffde5532a6870230a74",
-  measurementId: "G-GH2PEQERB2"
+  apiKey: "AIzaSyD0nWvxQBOGIWLvMy4s6UckTaqmWEUXKnA",
+  authDomain: "ecomatch-piloto.firebaseapp.com",
+  projectId: "ecomatch-piloto",
+  storageBucket: "ecomatch-piloto.firebasestorage.app",
+  messagingSenderId: "1090670171405",
+  appId: "1:1090670171405:web:2f313716b783390b430c44"
 };
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
+const formatCOP = (val) => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(val);
 
-// 2. Escuchar fletes en tiempo real
 db.collection("fletes").orderBy("fechaCreacion", "desc").onSnapshot((snapshot) => {
   const grid = document.getElementById('fletes-grid');
   grid.innerHTML = "";
 
   if (snapshot.empty) {
-    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;">No hay fletes pendientes por recoger en este momento.</p>';
+    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">No hay fletes pendientes en este momento. Compra un lote en Compra/Venta para generar una orden automática.</p>';
     return;
   }
 
   snapshot.forEach((doc) => {
     const data = doc.data();
-    const isEnTransito = data.estado === "EN TRÁNSITO";
-    
-    // Generar enlace dinámico para Google Maps entre Origen y Destino
+    const estado = data.estado || "PENDIENTE";
+    let badgeClass = "";
+    if (estado === "EN TRÁNSITO") badgeClass = "taken";
+    if (estado === "ENTREGADO") badgeClass = "done";
+    if (estado.includes("INCIDENCIA")) badgeClass = "issue";
+
     const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(data.origen)}&destination=${encodeURIComponent(data.destino)}`;
+    const pagoCOP = data.valorFleteSugeridoCOP || Math.max(25000, Number(data.pesoKg) * 180);
+    const esIntermunicipal = data.origen !== data.destino;
 
     const cardHTML = `
       <div class="card-flete">
         <div>
-          <span class="status-badge ${isEnTransito ? 'taken' : ''}">🚚 ${data.estado || 'PENDIENTE'}</span>
+          <span class="status-badge ${badgeClass}">🚚 ${estado}</span>
           <h3 class="flete-title">${data.carga}</h3>
-          <div class="flete-detail">📍 <b>Origen:</b> ${data.origen}</div>
-          <div class="flete-detail">🏁 <b>Destino:</b> ${data.destino}</div>
-          <div class="flete-detail">⚖️ <b>Peso Carga:</b> ${Number(data.pesoKg).toLocaleString()} kg</div>
+          <div class="flete-detail">📍 <b>Recogida:</b> ${data.origen}</div>
+          <div class="flete-detail">🏁 <b>Entrega:</b> ${data.destino}</div>
+          <div class="flete-detail">⚖️ <b>Peso:</b> ${Number(data.pesoKg).toLocaleString('es-CO')} kg</div>
+          <div class="flete-detail">🧺 <b>Empaque:</b> ${data.empaque || 'Canastillas plásticas limpias'}</div>
+          
+          <div class="handling-box">
+            🛡️ <b>Condición y Manipulación:</b><br>
+            • Estado: ${data.condicionSanitaria || 'Fresco del día'}<br>
+            • ${esIntermunicipal ? '<b>Trayecto largo:</b> Proteger del sol y controlar tiempo de viaje.' : '<b>Trayecto local:</b> Mantener bajo sombra y ventilado.'}
+          </div>
+
+          ${data.novedad ? `<div class="issue-box">⚠️ Novedad reportada: ${data.novedad}</div>` : ''}
+
+          <div class="flete-pay">${formatCOP(pagoCOP)} <span>COP tarifa flete</span></div>
         </div>
         
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:15px;">
-          ${!isEnTransito ? `
-            <button class="btn btn-primary" onclick="aceptarFlete('${doc.id}')">
-              ✅ Aceptar Viaje / Cargar
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+          ${estado === "PENDIENTE" ? `
+            <button class="btn btn-primary" onclick="actualizarEstado('${doc.id}', 'EN TRÁNSITO')">
+              ✅ Aceptar Viaje y Verificar Carga
             </button>
           ` : ''}
-          <a href="${mapsUrl}" target="_blank" class="btn btn-maps" style="text-align:center;">
-            🗺️ Abrir Ruta en Google Maps
+          ${estado === "EN TRÁNSITO" ? `
+            <button class="btn btn-primary" onclick="actualizarEstado('${doc.id}', 'ENTREGADO')">
+              📦 Confirmar Entrega Exitosa
+            </button>
+          ` : ''}
+          <a href="${mapsUrl}" target="_blank" class="btn btn-maps">
+            🗺️ Trazar Ruta en Google Maps
           </a>
+          ${estado !== "ENTREGADO" ? `
+            <button class="btn btn-danger" onclick="openIncidentModal('${doc.id}')">
+              ⚠️ Reportar Incidencia
+            </button>
+          ` : ''}
         </div>
       </div>
     `;
     grid.insertAdjacentHTML('beforeend', cardHTML);
   });
-}, (error) => {
-  console.error("Error al cargar fletes:", error);
-  document.getElementById('fletes-grid').innerHTML = '<p style="color:red;grid-column:1/-1;text-align:center;">Error al conectar con Firestore.</p>';
 });
 
-// 3. Aceptar Flete
-async function aceptarFlete(docId) {
+async function actualizarEstado(docId, nuevoEstado) {
+  try {
+    await db.collection("fletes").doc(docId).update({ estado: nuevoEstado });
+    alert(`Estado del flete actualizado a: ${nuevoEstado}`);
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
+
+function openIncidentModal(docId) {
+  document.getElementById('incident-doc-id').value = docId;
+  document.getElementById('incident-modal').classList.add('show');
+}
+function closeIncidentModal() { document.getElementById('incident-modal').classList.remove('show'); }
+
+async function submitIncident(e) {
+  e.preventDefault();
+  const docId = document.getElementById('incident-doc-id').value;
+  const reason = document.getElementById('incident-reason').value;
   try {
     await db.collection("fletes").doc(docId).update({
-      estado: "EN TRÁNSITO"
+      estado: "INCIDENCIA REPORTADA",
+      novedad: reason
     });
-    alert("¡Viaje asignado con éxito! Haz clic en 'Abrir Ruta en Google Maps' para iniciar la navegación GPS.");
+    closeIncidentModal();
+    alert("Incidencia registrada en la trazabilidad del viaje.");
   } catch (err) {
-    alert("Error al aceptar el flete: " + err.message);
+    alert("Error: " + err.message);
   }
 }
 </script>
