@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoMatch — Marketplace Compra y Venta (COP)</title>
+<title>EcoMatch — Marketplace Circular Gratuito (COP)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -84,15 +84,15 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
 
 <section class="hero-market">
   <div class="container">
-    <h1>🤝 Marketplace Certificado de Biomasa (COP)</h1>
-    <p>Búsqueda gratuita para aprovechadores. Transacciones verificadas con control sanitario, empaque adecuado y trazabilidad de origen.</p>
+    <h1>🤝 Marketplace Circular Gratuito de Biomasa (COP)</h1>
+    <p>Conexión 100% gratuita y sin comisiones para generadores y emprendedores. Trazabilidad sanitaria, empaque limpio y datos de impacto ambiental en tiempo real.</p>
   </div>
 </section>
 
 <main class="container">
   <div class="pilot-banner">
     <div>📍 <b>Zona Piloto Activa (Eje Cafetero & Centro):</b> Todos los lotes exigen separación en la fuente, empaque limpio y verificación sanitaria antes del despacho.</div>
-    <span style="font-weight:700">Tarifa de respaldo EcoMatch: 4.5%</span>
+    <span style="font-weight:700;color:#087047">✨ Uso 100% Gratuito ($0 Comisión)</span>
   </div>
 
   <div class="market-controls">
@@ -124,7 +124,7 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
         </select>
       </div>
     </div>
-    <button class="btn btn-primary" onclick="openModal()">➕ Publicar Mi Lote</button>
+    <button class="btn btn-primary" onclick="openModal()">➕ Publicar Mi Lote Gratis</button>
   </div>
 
   <div class="market-grid" id="market-grid">
@@ -135,7 +135,7 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
 <!-- Modal 1: Publicar Lote con Requisitos Sanitarios -->
 <div class="modal" id="publish-modal">
   <div class="modal-content">
-    <h3 style="margin-bottom:6px;color:var(--dark)">➕ Publicar Lote de Biomasa</h3>
+    <h3 style="margin-bottom:6px;color:var(--dark)">➕ Publicar Lote de Biomasa (Gratis)</h3>
     <p style="font-size:12.5px;color:var(--muted);margin-bottom:15px;">Completa la ficha técnica y sanitaria para garantizar la calidad al comprador.</p>
     
     <form onsubmit="saveOfferToDatabase(event)">
@@ -195,16 +195,16 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
 
       <div class="form-group">
         <label>Precio Solicitado por kg (Pesos Colombianos - COP)</label>
-        <input type="number" min="50" step="50" id="form-price" class="form-control" placeholder="Ej: 1200" required>
+        <input type="number" min="0" step="50" id="form-price" class="form-control" placeholder="Ej: 1200 (o 0 si es donación)" required>
       </div>
 
       <div style="background:#fff7ed;padding:10px;border-radius:10px;font-size:12px;color:#9a3412;margin-bottom:15px;">
-        ⚠️ <b>Compromiso Sanitario:</b> Declaro que el residuo está libre de basuras comunes, plásticos o agentes contaminantes.
+        ⚠️ <b>Compromiso Sanitario y Datos:</b> Declaro que el residuo está libre de contaminantes. Los datos de volumen y ubicación se registran de forma anonimizada para métricas de economía circular (Ley 1581).
       </div>
 
       <div style="display:flex;gap:10px;">
         <button type="button" class="btn btn-outline" style="flex:1" onclick="closeModal()">Cancelar</button>
-        <button type="submit" id="btn-submit" class="btn btn-primary" style="flex:1">Publicar Lote</button>
+        <button type="submit" id="btn-submit" class="btn btn-primary" style="flex:1">Publicar Lote Gratis</button>
       </div>
     </form>
   </div>
@@ -224,7 +224,7 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
       </div>
       <div class="form-group">
         <label>Tu Contraoferta por kg (COP)</label>
-        <input type="number" min="50" step="50" id="deal-price" class="form-control" placeholder="Ej: 1000" required>
+        <input type="number" min="0" step="50" id="deal-price" class="form-control" placeholder="Ej: 1000" required>
       </div>
       <div style="display:flex;gap:10px;margin-top:20px">
         <button type="button" class="btn btn-outline" style="flex:1" onclick="closeDealModal()">Cancelar</button>
@@ -234,10 +234,10 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
   </div>
 </div>
 
-<!-- Modal 3: Compra Directa con Desglose de Comisión (4.5%) y Alerta de Transporte -->
+<!-- Modal 3: Compra Directa 100% Gratuita ($0 Comisión) -->
 <div class="modal" id="buy-modal">
   <div class="modal-content">
-    <h3 style="margin-bottom:10px;color:var(--dark)">⚡ Confirmar Compra y Logística</h3>
+    <h3 style="margin-bottom:10px;color:var(--dark)">⚡ Confirmar Adquisición y Logística</h3>
     <div id="buy-summary"></div>
     
     <form onsubmit="confirmDirectPurchase(event)">
@@ -277,7 +277,7 @@ footer{background:#0b1813;color:#b7c8bf;padding:35px 0;margin-top:auto}
 
 <footer>
 <div class="container">
-  <small>© 2026 EcoMatch Colombia. Plataforma de Economía Circular y Trazabilidad Orgánica.</small>
+  <small>© 2026 EcoMatch Colombia. Plataforma Gratuita de Economía Circular e Inteligencia de Biomasa.</small>
 </div>
 </footer>
 
@@ -301,7 +301,7 @@ db.collection("ofertas").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
   grid.innerHTML = "";
 
   if (snapshot.empty) {
-    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Aún no hay lotes publicados. ¡Haz clic en "➕ Publicar Mi Lote" para crear el primero!</p>';
+    grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:40px 0;">Aún no hay lotes publicados. ¡Haz clic en "➕ Publicar Mi Lote Gratis" para crear el primero!</p>';
     return;
   }
 
@@ -311,6 +311,7 @@ db.collection("ofertas").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
     const condicion = data.condition || "Fresco del día (Separado en fuente)";
     const empaque = data.packaging || "Canastillas plásticas limpias";
     const fechaPub = data.createdAt ? new Date(data.createdAt.toDate()).toLocaleDateString('es-CO', { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' }) : "Hoy";
+    const precioTexto = Number(data.price) === 0 ? "Donación ($0)" : `${formatCOP(data.price)} <span>COP / kg</span>`;
 
     const cardHTML = `
       <div class="card" data-fruit="${data.fruit}" data-city="${data.location}">
@@ -339,10 +340,10 @@ db.collection("ofertas").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
         </div>
 
         <div>
-          <div class="card-price">${formatCOP(data.price)} <span>COP / kg</span></div>
+          <div class="card-price">${precioTexto}</div>
           <div class="card-actions">
             <button class="btn btn-primary" style="width:100%" onclick="openBuyModal('${docId}', '${data.fruit}', ${data.volume}, ${data.price}, '${data.location}', '${condicion}', '${empaque}')">
-              ⚡ Comprar Ahora (Ver desglose)
+              ⚡ Adquirir Ahora ($0 Comisión)
             </button>
             <button class="btn btn-outline" style="width:100%" onclick="openDealModal('${docId}', '${data.fruit}', ${data.price})">
               💼 Enviar Contraoferta
@@ -379,12 +380,12 @@ async function saveOfferToDatabase(e) {
     await db.collection("ofertas").add(newOffer);
     closeModal();
     e.target.reset();
-    alert('¡Lote publicado con ficha sanitaria en EcoMatch!');
+    alert('¡Lote publicado gratis con ficha sanitaria en EcoMatch!');
   } catch (err) {
     alert('Error al guardar: ' + err.message);
   } finally {
     btn.disabled = false;
-    btn.innerText = "Publicar Lote";
+    btn.innerText = "Publicar Lote Gratis";
   }
 }
 
@@ -406,7 +407,7 @@ async function submitInternalDeal(e) {
     await db.collection("transacciones").add(dealData);
     closeDealModal();
     e.target.reset();
-    alert('¡Contraoferta en COP enviada al productor!');
+    alert('¡Contraoferta en COP enviada al productor sin costo de intermediación!');
   } catch (err) {
     alert('Error: ' + err.message);
   } finally {
@@ -429,7 +430,7 @@ async function confirmDirectPurchase(e) {
   const packaging = document.getElementById('buy-packaging-val').value;
 
   const subtotal = volume * price;
-  const fee = Math.round(subtotal * 0.045); // Comisión 4.5%
+  const co2EvitadoKg = +(volume * 1.4).toFixed(1); // Factor estimado ahorro metano en relleno
 
   const fleteData = {
     origen: origenCity,
@@ -446,17 +447,22 @@ async function confirmDirectPurchase(e) {
   try {
     await db.collection("transacciones").add({
       loteId: document.getElementById('buy-doc-id').value,
-      type: "COMPRA_DIRECTA",
+      type: "ADQUISICION_DIRECTA",
+      biomasaTipo: fruit,
+      origenCiudad: origenCity,
+      destinoCiudad: destinoCity,
+      pesoKg: volume,
+      co2EvitadoKg: co2EvitadoKg,
       subtotalCOP: subtotal,
-      comisionEcoMatchCOP: fee,
-      totalCOP: subtotal + fee,
+      comisionEcoMatchCOP: 0,
+      totalCOP: subtotal,
       status: "COMPLETADO",
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     await db.collection("fletes").add(fleteData);
 
     closeBuyModal();
-    alert(`¡Transacción exitosa por ${formatCOP(subtotal + fee)}!\nSe ha creado la orden logística en Modo Conductor con protocolo de manipulación.`);
+    alert(`¡Orden confirmada por ${formatCOP(subtotal)} ($0 comisión EcoMatch)!\nSe registraron ${co2EvitadoKg} kg de CO₂e evitados en la trazabilidad y se creó el flete en Modo Conductor.`);
   } catch (err) {
     alert('Error: ' + err.message);
   } finally {
@@ -493,8 +499,7 @@ function closeDealModal() { document.getElementById('deal-modal').classList.remo
 
 function openBuyModal(docId, fruit, volume, price, location, condition, packaging) {
   const subtotal = volume * price;
-  const comision = Math.round(subtotal * 0.045); // 4.5% transparente
-  const total = subtotal + comision;
+  const co2EvitadoKg = +(volume * 1.4).toFixed(1);
 
   document.getElementById('buy-doc-id').value = docId;
   document.getElementById('buy-volume-val').value = volume;
@@ -511,9 +516,10 @@ function openBuyModal(docId, fruit, volume, price, location, condition, packagin
       <div><b>Origen:</b> ${location}</div>
     </div>
     <div class="fee-breakdown">
-      <div class="fee-row"><span>Valor del residuo (${volume} kg × ${formatCOP(price)}):</span><span>${formatCOP(subtotal)}</span></div>
-      <div class="fee-row" style="color:#475569"><span>Tarifa de servicio y garantía EcoMatch (4.5%):</span><span>${formatCOP(comision)}</span></div>
-      <div class="fee-total"><span>Total a Pagar:</span><span>${formatCOP(total)} COP</span></div>
+      <div class="fee-row"><span>Valor directo al productor (${volume} kg × ${formatCOP(price)}):</span><span>${formatCOP(subtotal)}</span></div>
+      <div class="fee-row" style="color:#087047;font-weight:600"><span>Comisión plataforma EcoMatch:</span><span>$0 COP (100% Gratis)</span></div>
+      <div class="fee-row" style="color:#475569;font-size:12px"><span>Huella de carbono evitada registrada (ESG):</span><span>~${co2EvitadoKg} kg CO₂e</span></div>
+      <div class="fee-total"><span>Total Directo al Productor:</span><span>${formatCOP(subtotal)} COP</span></div>
     </div>
   `;
   document.getElementById('long-distance-alert').style.display = 'none';
